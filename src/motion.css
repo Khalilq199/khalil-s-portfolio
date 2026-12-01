@@ -1,0 +1,146 @@
+:root {
+  --motion-feedback: 140ms;
+  --motion-panel: 260ms;
+  --motion-enter: 480ms;
+  --motion-out: cubic-bezier(.2,.75,.2,1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phase-hero-copy > * { animation: hero-intro var(--motion-enter) var(--motion-out) backwards; }
+  .phase-hero-summary { animation-delay: 45ms; }
+  .phase-hero-education, .hero-credential { animation-delay: 80ms; }
+  .phase-hero-actions { animation-delay: 110ms; }
+  .hero-explore a svg, .phase-desktop-nav a::after, .career-actions button svg, .selected-work-disclosure svg {
+    transition: transform var(--motion-panel) var(--motion-out);
+  }
+  .hero-explore a:hover svg { transform: translateY(3px); }
+  .hero-action:active, .closing-action:active { transform: scale(.98); }
+
+  .career-node, .experience-media-preview, .selected-work-media-button { transition: border-color var(--motion-feedback), background-color var(--motion-feedback); }
+  .detail-reveal { overflow: hidden; }
+  .detail-reveal[data-state="open"] { animation: details-open var(--motion-panel) var(--motion-out); }
+  .detail-reveal[data-state="closed"] { animation: details-close var(--motion-feedback) ease-in; }
+
+  :is(.project-media-dialog,.resume-preview-dialog)[data-state="open"] { animation: dialog-in var(--motion-panel) var(--motion-out); }
+  :is(.project-media-dialog,.resume-preview-dialog)[data-state="closed"] { animation: dialog-out var(--motion-feedback) ease-in; }
+  :is(.project-media-backdrop,.resume-preview-backdrop)[data-state="open"] { animation: backdrop-in var(--motion-panel) ease-out; }
+  :is(.project-media-backdrop,.resume-preview-backdrop)[data-state="closed"] { animation: backdrop-out var(--motion-feedback) ease-in; }
+}
+@media (hover: hover) {
+  :is(.selected-work-media-button,.experience-media-preview):hover { border-color: var(--phase-accent); }
+  .hero-explore a:hover, .career-actions button:hover { color: var(--phase-accent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .selected-work-media-button { transition: border-color var(--motion-feedback), transform var(--motion-panel) var(--motion-out); }
+  .selected-work-media-button:hover { transform: translateY(-2px); }
+}
+@keyframes hero-intro { from { opacity: .55; transform: translateY(7px); } }
+@keyframes details-open { from { height: 0; opacity: .6; } to { height: var(--radix-collapsible-content-height); opacity: 1; } }
+@keyframes details-close { from { height: var(--radix-collapsible-content-height); } to { height: 0; opacity: .5; } }
+@keyframes dialog-in { from { opacity: .4; transform: translate(-50%, -49%) scale(.985); } }
+@keyframes dialog-out { to { opacity: 0; transform: translate(-50%, -49%) scale(.99); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+@keyframes backdrop-out { to { opacity: 0; } }
+
+/* The active marker is coupled to the existing measured rail, including
+   disclosure reflow. The marker reaches toward the date on the reading line. */
+@media (prefers-reduced-motion: no-preference) {
+  .career-node::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - .5px);
+    left: 100%;
+    width: clamp(6px, 1.4vw, 20px);
+    height: 1px;
+    background: var(--phase-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-panel) var(--motion-out);
+  }
+  .career-entry[data-active="true"] .career-node::after { transform: scaleX(1); }
+  .career-date { transition: color var(--motion-panel); }
+  .career-entry[data-active="true"] .career-date { color: var(--phase-accent); }
+}
+
+/* All scroll-linked effects are enhancements of the readable, static page.
+   Native timelines reverse with the scroll gesture and stop when it stops. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 40%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phase-header::after, .hero-explore::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--phase-accent);
+      pointer-events: none;
+      transform-origin: left;
+      animation: trace-line linear both;
+    }
+    .phase-header::after { animation-timeline: scroll(root block); }
+    .phase-hero { view-timeline-name: --hero; }
+    .hero-explore::before {
+      inset: -1px 0 auto;
+      height: 1px;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 78%;
+    }
+    .phase-hero-art {
+      animation: leave-workbench linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 90%;
+    }
+    .section-heading { view-timeline-name: --heading; }
+    :is(.experience-section-heading, .selected-work-heading)::after {
+      transform-origin: left;
+      animation: trace-line linear both;
+      animation-timeline: --heading;
+      animation-range: entry 0% cover 38%;
+    }
+    .career-entry > .career-figure,
+    .selected-work-media > .selected-work-figure {
+      animation: settle-evidence linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .selected-work-title {
+      animation: align-title linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .career-group + .career-group > h3 { view-timeline-name: --research-heading; }
+    .career-group + .career-group > h3::after {
+      animation: trace-line linear both;
+      animation-timeline: --research-heading;
+      animation-range: entry 0% cover 40%;
+    }
+    .portfolio-closing { view-timeline-name: --closing; }
+    .contact-email::after {
+      content: ""; position: absolute; height: 2px; inset: auto 0 -1px;
+      background: var(--phase-accent); transform-origin: left;
+      animation: trace-line linear both;
+      animation-timeline: --closing;
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes trace-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes leave-workbench { to { transform: translateY(-36px); } }
+@keyframes settle-evidence { from { transform: translateY(18px); } to { transform: translateY(0); } }
+@keyframes align-title { from { transform: translateX(12px); } to { transform: translateX(0); } }
+
+.disclosure-mark { display: inline-grid; place-items: center; width: 1em; height: 1em; }
+.disclosure-mark::before, .disclosure-mark::after {
+  content: ""; grid-area: 1 / 1; width: .8em; height: 1.5px; background: currentColor;
+}
+.disclosure-mark::after { transform: rotate(90deg); }
+[data-state="open"] > .disclosure-mark::after { transform: rotate(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure-mark::after { transition: transform var(--motion-panel) var(--motion-out); }
+}
+.contact-email { position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-index svg, .selected-work-links svg, .figure-pager svg { transition: transform var(--motion-feedback) var(--motion-out); }
+  .work-index a:is(:hover,:focus-visible) svg { transform: translateY(2px); }
+  .selected-work-links a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+  .figure-pager button:active svg { transform: scale(.9); }
+}

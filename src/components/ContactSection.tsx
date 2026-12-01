@@ -1,86 +1,31 @@
-import { Mail, Linkedin, Github, Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import { contactLinks, profile } from "@/data/profile";
 
-const ContactSection = () => {
-  // ===== EDIT CONTACT INFO HERE =====
-  const contactInfo = {
-    email: "kaqamar@uwaterloo.ca",
-    linkedin: "https://www.linkedin.com/in/khalil-ahmad-qamar/",
-    github: "https://github.com/Khalilq199",
-    phone: "+1 (647) 913-6891",
-  };
-  // ===== END EDITABLE SECTION =====
-
+export default function ContactSection() {
   return (
-    <section id="contact" className="py-20 section-gradient">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-center">
-          Get In Touch
-        </h2>
-        <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-          I'm actively looking for software engineering opportunities. Let's connect!
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-          {/* Email */}
-          <a
-            href={`mailto:${contactInfo.email}`}
-            className="flex items-center gap-4 p-6 bg-card border border-border rounded-lg hover:border-primary hover:shadow-md transition-all group"
-          >
-            <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center group-hover:bg-primary transition-colors">
-              <Mail className="h-5 w-5 text-accent-foreground group-hover:text-primary-foreground transition-colors" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Email</p>
-              <p className="text-foreground font-medium">{contactInfo.email}</p>
-            </div>
-          </a>
-
-          {/* Phone */}
-          <div className="flex items-center gap-4 p-6 bg-card border border-border rounded-lg">
-            <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
-              <Phone className="h-5 w-5 text-accent-foreground" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">Phone</p>
-              <p className="text-foreground font-medium">{contactInfo.phone}</p>
-            </div>
-          </div>
-
-          {/* LinkedIn */}
-          <a
-            href={contactInfo.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-6 bg-card border border-border rounded-lg hover:border-primary hover:shadow-md transition-all group"
-          >
-            <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center group-hover:bg-primary transition-colors">
-              <Linkedin className="h-5 w-5 text-accent-foreground group-hover:text-primary-foreground transition-colors" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">LinkedIn</p>
-              <p className="text-foreground font-medium">Connect with me</p>
-            </div>
-          </a>
-
-          {/* GitHub */}
-          <a
-            href={contactInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-4 p-6 bg-card border border-border rounded-lg hover:border-primary hover:shadow-md transition-all group"
-          >
-            <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center group-hover:bg-primary transition-colors">
-              <Github className="h-5 w-5 text-accent-foreground group-hover:text-primary-foreground transition-colors" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">GitHub</p>
-              <p className="text-foreground font-medium">View my code</p>
-            </div>
+    <section id="contact" className="closing-section contact-section" aria-labelledby="contact-heading">
+      <div className="contact-layout">
+        <div className="contact-copy">
+          <SectionHeading id="contact-heading" number="04" title="Contact" />
+          <p className="closing-intro">I’m interested in software engineering, AI systems, and ML engineering opportunities.</p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            <span>{profile.email}</span><ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
+        <ul className="contact-links">
+          {contactLinks.map((link) => (
+            <li key={link.label}>
+              <a href={link.href} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <span className="contact-link-copy">
+                  <span>{link.external ? link.label : profile.phone}</span>
+                </span>
+                {link.external ? <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /> : <Phone size={18} strokeWidth={1.5} aria-hidden="true" />}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
-};
-
-export default ContactSection;
+}

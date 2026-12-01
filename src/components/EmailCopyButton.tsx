@@ -19,7 +19,7 @@ export default function EmailCopyButton() {
   return (
     <span className="hero-email-control">
       <button type="button" className="hero-action" onClick={handleCopy} aria-label={`Copy email address ${profile.email}`}>
-        Email {status === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+        Copy email {status === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
       </button>
       <span className="hero-copy-feedback" role="status">
         {status === "copied" ? "Email copied" : status === "failed" ? `Copy unavailable: ${profile.email}` : ""}

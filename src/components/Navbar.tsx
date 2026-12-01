@@ -2,8 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navigation, profile } from "@/data/profile";
 
+import { useSectionNavigation } from "@/hooks/use-section-navigation";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const current = useSectionNavigation();
+  const shortcut = navigation.find(item => item.href === current) ?? navigation[0];
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -30,10 +34,11 @@ export default function Navbar() {
     <header className="phase-header">
       <nav ref={navRef} className="phase-header-inner" aria-label="Main navigation">
         <a className="phase-wordmark" href="#home" aria-label="Khalil Ahmad Qamar, home" onClick={() => setOpen(false)}>KAQ</a>
-        <span className="phase-header-context">{profile.location} / {profile.degree}</span>
+        <span className="phase-header-context">{profile.location}</span>
         <div className="phase-desktop-nav">
-          {navigation.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
+          {navigation.map(item => <a key={item.href} aria-current={current === item.href ? "location" : undefined} href={item.href}>{item.label}</a>)}
         </div>
+        {!open && <a aria-current={current ? "location" : undefined} className="compact-experience-link" href={shortcut.href}>{shortcut.label}</a>}
         <button
           ref={toggleRef}
           className="phase-mobile-toggle"
@@ -47,7 +52,7 @@ export default function Navbar() {
         </button>
         {open && (
           <div className="phase-mobile-nav" id="phase-mobile-navigation">
-            {navigation.map(item => <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>)}
+            {navigation.map(item => <a key={item.href} aria-current={current === item.href ? "location" : undefined} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>)}
           </div>
         )}
       </nav>

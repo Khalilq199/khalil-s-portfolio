@@ -5,19 +5,20 @@ import ExperienceSection from "@/components/ExperienceSection";
 import ResumeSection from "@/components/ResumeSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import ExperienceStrip from "@/components/ExperienceStrip";
 
 const Index = () => {
   return (
     <div className="phase-site min-h-screen bg-background">
+      <a className="portfolio-skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HeroSection />
-        <ExperienceStrip />
         <ExperienceSection />
         <ProjectsSection />
-        <ResumeSection />
-        <ContactSection />
+        <div className="portfolio-closing">
+          <ContactSection />
+          <ResumeSection />
+        </div>
       </main>
       <Footer />
     </div>

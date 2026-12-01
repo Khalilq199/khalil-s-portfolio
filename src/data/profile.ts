@@ -3,7 +3,7 @@ export const profile = {
   university: "University of Waterloo",
   degree: "Mechatronics Engineering",
   location: "Waterloo, ON",
-  summary: "I build software and ML systems across model development, inference, reliability, data infrastructure, computer vision, and applied AI.",
+  summary: "I build software for machine\u00a0learning and data systems.",
   email: "kaqamar@uwaterloo.ca",
   linkedin: "https://www.linkedin.com/in/kaq05/",
   github: "https://github.com/Khalilq199",
@@ -12,16 +12,13 @@ export const profile = {
 
 export const navigation = [
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#projects" },
-  { label: "Resume", href: "#resume" },
+  { label: "Selected Work", href: "#projects" },
   { label: "Contact", href: "#contact" },
+  { label: "Resume", href: "#resume" },
 ];
 
-export const experienceAt = [
-  "Palitronica",
-  "Unity Health Toronto",
-  "Untether AI",
-  "IKO",
-  "WAT.ai",
-  "Vision & Image Processing Lab",
+export const contactLinks = [
+  { label: "LinkedIn", href: profile.linkedin, external: true },
+  { label: "GitHub", href: profile.github, external: true },
+  { label: "Phone", href: `tel:${profile.phone.replace(/[^+\d]/g, "")}`, external: false },
 ];

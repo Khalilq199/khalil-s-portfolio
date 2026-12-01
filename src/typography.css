@@ -1,0 +1,141 @@
+/* Latin subsets: see public/fonts/README.md for upstream sources and licenses. */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/instrument-sans-latin-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
+}
+
+:root {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-heading: 600;
+  --weight-display: 650;
+  --weight-bold: 700;
+
+  --type-hero: clamp(2.625rem, 6.3vw, 5.875rem);
+  --type-section: 3rem;
+  --type-company: clamp(1.625rem, 2.3vw, 1.875rem);
+  --type-project: 1.75rem;
+  --type-role: 1.125rem;
+  --type-body: 1.0625rem;
+  --type-control: 0.9375rem;
+  --type-hero-control: 0.875rem;
+  --type-support: 0.875rem;
+  --type-meta: 0.8125rem;
+  --type-education: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  --type-summary: clamp(1rem, 1.25vw, 1.125rem);
+  --leading-display: 1.02;
+  --leading-heading: 1.1;
+  --leading-title: 1.15;
+  --leading-body: 1.65;
+  --leading-role: 1.45;
+  --leading-meta: 1.5;
+  --leading-control: 1.4;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.03em;
+  --tracking-title: -0.025em;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  font-kerning: normal;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  color: var(--phase-text);
+  font-family: var(--font-sans);
+  font-size: var(--type-section);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-transform: none;
+}
+.section-heading-number {
+  flex-shrink: 0;
+  color: var(--phase-muted);
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.section-heading-centered { justify-content: center; margin-bottom: 16px; }
+.section-heading-title { min-width: 0; text-wrap: balance; }
+
+.project-title {
+  font-size: var(--type-project);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+.project-description {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
+}
+.technical-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+  letter-spacing: 0.02em;
+}
+.technology-tag {
+  font-size: var(--type-support);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-meta);
+}
+.type-control {
+  font-size: var(--type-control);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-control);
+}
+.section-intro { font-size: var(--type-body); line-height: var(--leading-body); }
+
+@media (max-width: 900px) {
+  :root { --type-company: 1.875rem; }
+}
+@media (max-width: 820px) {
+  :root { --type-hero: clamp(2.625rem, 9vw, 4.75rem); }
+}
+@media (max-width: 768px) {
+  :root { --type-section: 2.25rem; }
+}
+@media (max-width: 520px) {
+  :root {
+    --type-hero: clamp(2.5rem, 10.5vw, 3.375rem);
+    --tracking-display: -0.055em;
+    --type-company: 1.5625rem;
+    --type-project: 1.625rem;
+    --type-role: 1rem;
+    --type-body: 1rem;
+  }
+}

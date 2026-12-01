@@ -1,7 +1,18 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const artworkQuery = "(min-width: 521px)";
+
+function subscribeToArtworkWidth(onChange: () => void) {
+  const query = window.matchMedia(artworkQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 export default function HeroVisual() {
   const [loaded, setLoaded] = useState(false);
+
+  const showArtwork = useSyncExternalStore(subscribeToArtworkWidth, () => window.matchMedia(artworkQuery).matches);
+  if (!showArtwork) return null;
 
   return (
     <div className="hero-visual" aria-hidden="true">
@@ -14,7 +25,6 @@ export default function HeroVisual() {
             width={1122}
             height={1402}
             loading="eager"
-            fetchPriority="high"
             decoding="async"
             draggable={false}
             onLoad={() => setLoaded(true)}
