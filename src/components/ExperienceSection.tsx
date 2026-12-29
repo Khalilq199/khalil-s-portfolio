@@ -1,12 +1,20 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import TechnologyList from "@/components/TechnologyList";
 import SectionHeading from "@/components/SectionHeading";
 import ExperienceMediaPreview from "@/components/ExperienceMediaPreview";
 import MediaDialog from "@/components/ProjectMediaDialog";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { projects } from "@/data/projects";
 import { experiences } from "@/data/experience";
 import { useExperienceTimeline } from "@/hooks/use-experience-timeline";
 import type { PortfolioMedia } from "@/types/media";
+
+function highlight(text: string, emphasis: string) {
+  const index = text.indexOf(emphasis);
+  if (index < 0) return text;
+  return <>{text.slice(0, index)}<strong>{emphasis}</strong>{text.slice(index + emphasis.length)}</>;
+}
 
 export default function ExperienceSection() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -36,34 +44,47 @@ export default function ExperienceSection() {
             {experiences.filter(entry => entry.group === group).map(entry => (
               <Collapsible key={entry.id} asChild open={expandedId === entry.id}
                 onOpenChange={open => setExpandedId(open ? entry.id : null)}>
-                <article className="career-entry" id={entry.anchorId} data-experience-entry="" data-media={Boolean(entry.media)}
+                <article className="career-entry" id={entry.anchorId} data-experience-entry="" data-incoming={entry.incoming} data-media={Boolean(entry.media || entry.logo)}
                   tabIndex={-1} aria-labelledby={entry.anchorId + "-heading"}>
                   <span className="career-node" data-timeline-node="" aria-hidden="true" />
                   <header>
-                    <p className="career-date">{entry.dates.replace(" - ", " – ")}{entry.location && " · " + entry.location}</p>
+                    <p className="career-date">
+                      <span className="career-period">{entry.dates.replace(" - ", " – ")}</span>
+                      <span className="career-period-short">{entry.dates.replace(" - ", " – ").replace(/[A-Za-z]+(?= \d{4})/g, month => month.slice(0, 3))}</span>
+                      {entry.location && <span>{entry.location}</span>}
+                    </p>
                     <h4 id={entry.anchorId + "-heading"}>{entry.company}</h4>
                     <p className="career-role">{entry.title}</p>
                   </header>
                   <div className="career-result">
                     <ul className="experience-bullets">
-                      {entry.defaultBullets.map(bullet => <li key={bullet}>{bullet}</li>)}
+                      {entry.defaultBullets.map(bullet => <li key={bullet}>{entry.incoming === true ? bullet : highlight(bullet, entry.emphasis)}</li>)}
                     </ul>
-                    <p className="experience-technologies">{entry.featuredTechnologies.join(" · ")}</p>
-                    <div className="career-actions">
+                    {entry.incoming !== true && <div className="career-actions">
                       <CollapsibleTrigger className="experience-details-toggle">
                         {entry.detailLabel}<span className="sr-only"> for {entry.company}</span><span className="disclosure-mark" aria-hidden="true" />
                       </CollapsibleTrigger>
-                      {entry.projectId && <a href={"#project-" + entry.projectId + "-title"}>View project <ArrowUpRight size={15} aria-hidden="true" /></a>}
-                    </div>
+                      {entry.projectId && <a href={"#project-" + entry.projectId + "-title"}>Explore {projects.find(project => project.id === entry.projectId)?.title} <ArrowDown size={15} aria-hidden="true" /></a>}
+                      {entry.contributionUrl && (
+                        <a className="career-contribution" href={entry.contributionUrl} target="_blank" rel="noopener noreferrer">
+                          View my contribution <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>}
                   </div>
-                  {entry.media && renderMedia(entry.media)}
-                  <CollapsibleContent className="detail-reveal career-details">
+                  {entry.incoming !== true && <CollapsibleContent className="detail-reveal career-details">
                     <div className="career-detail-body">
-                      <p className="detail-technologies">{entry.techStack.join(" · ")}</p>
-                      <ul className="experience-bullets">{entry.detailBullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+                      <dl className="career-notes">
+                        {entry.notes.map(note => (
+                          <div key={note.topic}><dt>{note.topic}</dt><dd>{note.text}</dd></div>
+                        ))}
+                      </dl>
                       {entry.secondaryMedia?.map(renderMedia)}
+                      <TechnologyList items={entry.techStack} />
                     </div>
-                  </CollapsibleContent>
+                  </CollapsibleContent>}
+                  {entry.logo && <img className="career-logo" {...entry.logo} loading="lazy" decoding="async" />}
+                  {entry.media && renderMedia(entry.media)}
                 </article>
               </Collapsible>
             ))}

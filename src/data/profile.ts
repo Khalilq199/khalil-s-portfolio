@@ -3,7 +3,7 @@ export const profile = {
   university: "University of Waterloo",
   degree: "Mechatronics Engineering",
   location: "Waterloo, ON",
-  summary: "I build software for machine\u00a0learning and data systems.",
+  summary: "I build software and AI systems, from machine learning infrastructure and data pipelines to intelligent applications.",
   email: "kaqamar@uwaterloo.ca",
   linkedin: "https://www.linkedin.com/in/kaq05/",
   github: "https://github.com/Khalilq199",

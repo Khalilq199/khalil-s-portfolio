@@ -9,6 +9,7 @@ export function useSectionNavigation() {
     const contact = document.getElementById("contact");
     const resume = document.getElementById("resume");
     if (!contact || !resume) return;
+    const lastChapter = document.querySelector<HTMLElement>("[data-project]:last-child .selected-work-title");
 
     let starts: number[] = [];
     let previous: string | undefined;
@@ -31,6 +32,10 @@ export function useSectionNavigation() {
       contact.style.scrollMarginTop = (contactTop - padding - contactLanding) + "px";
       const readingLine = Math.max(padding + 12, viewport * .32);
       const contactStart = Math.min(contactLanding, contactTop - viewport * .64);
+      // On tall screens the last chapter can otherwise land in Contact's scroll range.
+      if (lastChapter) {
+        lastChapter.style.scrollMarginTop = Math.max(0, top(lastChapter) - padding - contactStart + 32) + "px";
+      }
       const resumeStart = Math.max(contactLanding + 1,
         Math.min(resumeTop - readingLine, resumeLanding - interval * .22));
 
@@ -64,16 +69,23 @@ export function useSectionNavigation() {
 
     update();
     // A fresh fragment URL can arrive before React has mounted its target.
-    // Let native history restoration and any scroll by the visitor take priority.
+    // Allow history traversal to restore its own reading position.
     const initialHash = window.location.hash;
     const initialTarget = document.getElementById(initialHash.slice(1));
     let mounted = true;
-    if (initialTarget && window.scrollY === 0) {
+    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (initialTarget && visit?.type !== "back_forward") {
       void document.fonts.ready.then(() => {
-        if (mounted && window.location.hash === initialHash && window.scrollY === 0) {
-          measure();
+        if (!mounted || window.location.hash !== initialHash || document.activeElement !== document.body) return;
+        measure();
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const margin = parseFloat(getComputedStyle(initialTarget).scrollMarginTop) || 0;
+        const distance = initialTarget.getBoundingClientRect().top - offset - margin;
+        const remaining = document.documentElement.scrollHeight - document.documentElement.clientHeight - window.scrollY;
+        if (distance < -1 || Math.min(distance, remaining) > 1) {
           initialTarget.scrollIntoView({ behavior: "instant" });
         }
+        initialTarget.focus({ preventScroll: true });
       });
     }
     const observer = new ResizeObserver(invalidate);
@@ -88,6 +100,7 @@ export function useSectionNavigation() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", invalidate);
       contact.style.removeProperty("scroll-margin-top");
+      lastChapter?.style.removeProperty("scroll-margin-top");
     };
   }, []);
 

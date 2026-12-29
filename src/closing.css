@@ -83,6 +83,8 @@
   .resume-preview-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
   .resume-preview-toolbar, .resume-preview-page { padding: 12px; }
   .resume-preview-toolbar { gap: 8px; }
+  .resume-layout { grid-template-columns: min(30vw, 108px) minmax(0, 1fr); gap: 16px; }
+  .resume-actions .closing-action { gap: 8px; padding-inline: 10px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .closing-section :is(a, button),

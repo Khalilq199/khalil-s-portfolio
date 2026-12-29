@@ -139,3 +139,24 @@ body {
     --type-body: 1rem;
   }
 }
+
+/* Draw separators in the preceding gap. At a line start they fall outside the list. */
+.technology-list {
+  grid-column: 1 / -1;
+  overflow: clip;
+  list-style: none;
+  padding: 0;
+  font: 400 var(--type-meta)/1.8 var(--font-mono);
+  color: var(--phase-muted);
+  text-wrap: balance;
+}
+.technology-list li {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+}
+.technology-list li:not(:last-child) { margin-inline-end: 3ch; }
+.technology-list li::before { content: "·"; position: absolute; inset-inline-start: -2ch; }
+@media (max-width: 520px) {
+  .technology-list { font-size: .875rem; }
+}

@@ -11,9 +11,6 @@ export default function HeroSection() {
       <div className="phase-hero-copy">
         <h1 id="hero-title">Khalil<br />Ahmad Qamar</h1>
         <p className="phase-hero-summary">{profile.summary}</p>
-        <p className="hero-work-example">
-          At <a href="#experience-palitronica">Palitronica</a>, I fixed an inference bug that could drop anomaly scores when signal data was split and recombined.
-        </p>
         <p className="phase-hero-education"><strong>{profile.university}</strong><br />{profile.degree} Co-op</p>
         <p className="hero-credential">Artificial Intelligence Minor · Expected June 2028</p>
         <div className="phase-hero-actions">

@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local design reviews and browser artifacts
+/design_refs/
+/playwright-report/
+/test-results/
