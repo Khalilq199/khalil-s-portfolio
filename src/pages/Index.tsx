@@ -8,14 +8,17 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="phase-site min-h-screen bg-background">
+      <a className="portfolio-skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <ExperienceSection />
         <ProjectsSection />
-        <ResumeSection />
-        <ContactSection />
+        <div className="portfolio-closing">
+          <ContactSection />
+          <ResumeSection />
+        </div>
       </main>
       <Footer />
     </div>

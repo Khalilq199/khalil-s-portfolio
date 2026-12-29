@@ -1,38 +1,22 @@
-const ExperienceStrip = () => {
-  // ===== EDIT THESE HIGHLIGHTS AS NEEDED =====
-  const highlights = [
-    "Internships",
-    "Research",
-    "AI + Computer Vision",
-    "Full-Stack",
-    "Healthcare Impact",
-  ];
-  // ===== END EDITABLE SECTION =====
+import { experiences } from "@/data/experience";
 
+export default function ExperienceStrip() {
   return (
-    <section
-      id="experience-strip"
-      className="py-8 bg-primary"
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8 lg:gap-12">
-          {highlights.map((highlight, index) => (
-            <div
-              key={index}
-              className="flex items-center gap-4 md:gap-8"
-            >
-              <span className="text-sm md:text-base lg:text-lg font-semibold text-primary-foreground uppercase tracking-wider">
-                {highlight}
-              </span>
-              {index < highlights.length - 1 && (
-                <span className="hidden md:block w-1.5 h-1.5 rounded-full bg-primary-foreground/50" />
+    <nav className="experience-strip" aria-label="Experience at">
+      <span className="experience-strip-label" aria-hidden="true">Experience at</span>
+      <ul role="list">
+        {experiences.map((experience) => (
+          <li key={experience.id}>
+            <a href={`#${experience.anchorId}`} aria-label={`View experience at ${experience.company}`}>
+              {experience.logo && (
+                <img src={experience.logo.src} alt="" width={experience.logo.width}
+                  height={experience.logo.height} loading="lazy" decoding="async" />
               )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+              <span>{experience.stripName}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
-};
-
-export default ExperienceStrip;
+}
